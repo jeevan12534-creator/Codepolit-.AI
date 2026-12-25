@@ -43,5 +43,4 @@ if prompt := st.chat_input("Ask a coding question or paste an error..."):
         with st.spinner("Thinking..."):
             reply = st.session_state.ai.ask_ai(full_prompt)
             st.markdown(reply)
-
     st.session_state.messages.append({"role": "assistant", "content": reply})
