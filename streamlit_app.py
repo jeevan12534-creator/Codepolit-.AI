@@ -1,9 +1,15 @@
 import os
 import streamlit as st
+from dotenv import load_dotenv
 
-for key in ["OPENAI_API_KEY", "OPENAI_API_BASE", "OPENAI_MODEL"]:
-    if key in st.secrets:
-        os.environ[key] = st.secrets[key]
+load_dotenv()
+
+try:
+    for key in ["OPENAI_API_KEY", "OPENAI_API_BASE", "OPENAI_MODEL"]:
+        if key in st.secrets:
+            os.environ[key] = st.secrets[key]
+except Exception:
+    pass
 
 from agents.manager import AIManager
 
