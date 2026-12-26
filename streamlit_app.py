@@ -7,10 +7,15 @@ for key in ["OPENAI_API_KEY", "OPENAI_API_BASE", "OPENAI_MODEL"]:
 
 from agents.manager import AIManager
 
-st.set_page_config(page_title="CODEPILOT-AI", page_icon="🤖", layout="centered")
+st.set_page_config(page_title="CODEPILOT-AI", page_icon="logo.png", layout="centered")
+st.logo("logo.png")
 
-st.title("🤖 CODEPILOT-AI")
-st.caption("Your Multi-Agent AI Coding Assistant")
+col1, col2 = st.columns([1, 6])
+with col1:
+    st.image("logo.png", width=70)
+with col2:
+    st.title("CODEPILOT-AI")
+    st.caption("Your Multi-Agent AI Coding Assistant")
 
 with st.sidebar:
     st.header("Settings")
@@ -43,4 +48,5 @@ if prompt := st.chat_input("Ask a coding question or paste an error..."):
         with st.spinner("Thinking..."):
             reply = st.session_state.ai.ask_ai(full_prompt)
             st.markdown(reply)
+
     st.session_state.messages.append({"role": "assistant", "content": reply})
